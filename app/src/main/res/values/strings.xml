@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">הפרומפטר של יהודית</string>
+    <string name="share_label">שמירה כתסריט בפרומפטר</string>
+    <string name="title_hint">כותרת (לא חובה)</string>
+    <string name="body_hint">כאן מדביקים או כותבים את התסריט…</string>
+    <string name="paste">הדבקה</string>
+    <string name="save">שמירה</string>
+    <string name="new_script">חדש</string>
+    <string name="play_camera">▶ הפעלה + מצלמה</string>
+    <string name="play_only">חלון בלבד</string>
+    <string name="saved_scripts">תסריטים שמורים</string>
+    <string name="settings">הגדרות</string>
+    <string name="empty_list">עדיין אין תסריטים שמורים</string>
+    <string name="saved">התסריט נשמר</string>
+    <string name="shared_saved">הטקסט ששותף נשמר כתסריט חדש</string>
+    <string name="empty_body">התסריט ריק</string>
+    <string name="clipboard_empty">אין טקסט בלוח ההעתקה</string>
+    <string name="delete_title">למחוק את התסריט?</string>
+    <string name="delete">מחיקה</string>
+    <string name="cancel">ביטול</string>
+    <string name="close">סגירה</string>
+    <string name="untitled">ללא כותרת</string>
+    <string name="overlay_perm_title">נדרשת הרשאה</string>
+    <string name="overlay_perm_msg">כדי שהטקסט יוצג מעל המצלמה צריך להפעיל את ההרשאה \"הצגה מעל אפליקציות אחרות\".\n\nבמסך שייפתח: בוחרים ב\"הפרומפטר של יהודית\" ומפעילים את המתג. אחר כך חוזרים לאפליקציה.</string>
+    <string name="open_settings">למסך ההרשאה</string>
+    <string name="no_camera">לא נמצאה אפליקציית מצלמה</string>
+    <string name="font_size">גודל גופן</string>
+    <string name="speed">מהירות</string>
+    <string name="opacity">שקיפות הרקע (כמה כהה)</string>
+    <string name="settings_note">השינויים נשמרים ומוחלים מיד, גם על חלון פתוח.</string>
+    <string name="notif_channel">חלון הפרומפטר</string>
+    <string name="notif_text">החלון הצף פעיל</string>
+    <string name="notif_toggle">הפעלה / השהיה</string>
+    <string name="cd_play">הפעלה</string>
+    <string name="cd_pause">השהיה</string>
+    <string name="cd_faster">מהר יותר</string>
+    <string name="cd_slower">לאט יותר</string>
+    <string name="cd_restart">חזרה להתחלה</string>
+    <string name="cd_close">סגירה</string>
+    <string name="cd_move">גרירת החלון</string>
+    <string name="cd_resize">שינוי גובה</string>
+    <string name="a11y_label">שלט Bluetooth לפרומפטר</string>
+    <string name="a11y_summary">לחיצה על השלט מפעילה ומשהה את הגלילה</string>
+    <string name="a11y_description">כשהחלון הצף של הפרומפטר פתוח, השירות מזהה לחיצות על עוצמת קול למעלה, עוצמת קול למטה ו-Enter (למשל משלט צילום Bluetooth). לחיצה אחת מפעילה את הגלילה, לחיצה נוספת משהה אותה. הלחיצה ממשיכה כרגיל למצלמה. השירות לא קורא את תוכן המסך ולא אוסף מידע.</string>
+    <string name="remote_on">שלט Bluetooth מחובר לפרומפטר ✓</string>
+    <string name="remote_off">כדי שהשלט ישלוט בטקסט צריך לאשר הרשאת נגישות</string>
+    <string name="remote_setup">לאישור</string>
+    <string name="remote_reset_setting">לחיצה שנייה על השלט מחזירה את הטקסט להתחלה (כבוי = השהיה וממשיכים מאותו מקום)</string>
+</resources>
