@@ -216,6 +216,12 @@ class PrompterOverlay(
     private fun play() {
         if (state != State.PAUSED) return
         if (textView.atEnd) textView.offset = 0f
+        // ספירה לאחור רק בתחילת התסריט. המשך אחרי השהיה מתחיל מיד,
+        // כדי שעצירה והמשך של ההקלטה (למשל בשלט Bluetooth) לא ייצרו 3 שניות של שקט.
+        if (textView.offset > 0f) {
+            startScrolling()
+            return
+        }
         state = State.COUNTDOWN
         countdownLeft = 3
         countdownView.text = countdownLeft.toString()
@@ -233,11 +239,16 @@ class PrompterOverlay(
                 handler.postDelayed(this, 1000)
             } else {
                 countdownView.visibility = View.GONE
-                state = State.PLAYING
-                lastFrameNanos = 0L
-                choreographer.postFrameCallback(frameCallback)
+                startScrolling()
             }
         }
+    }
+
+    private fun startScrolling() {
+        state = State.PLAYING
+        lastFrameNanos = 0L
+        choreographer.postFrameCallback(frameCallback)
+        updatePlayIcon()
     }
 
     private val frameCallback = object : Choreographer.FrameCallback {
