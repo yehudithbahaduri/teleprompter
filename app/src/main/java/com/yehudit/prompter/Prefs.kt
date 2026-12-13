@@ -32,6 +32,11 @@ class Prefs(context: Context) {
         get() = sp.getInt(KEY_Y, 0)
         set(v) = sp.edit().putInt(KEY_Y, v).apply()
 
+    /** לחיצה שנייה על השלט: false = השהיה (ממשיכים מאותו מקום), true = עצירה וחזרה להתחלה. */
+    var remoteResetOnStop: Boolean
+        get() = sp.getBoolean(KEY_REMOTE_RESET, false)
+        set(v) = sp.edit().putBoolean(KEY_REMOTE_RESET, v).apply()
+
     var askedNotificationPermission: Boolean
         get() = sp.getBoolean(KEY_ASKED_NOTIF, false)
         set(v) = sp.edit().putBoolean(KEY_ASKED_NOTIF, v).apply()
@@ -43,6 +48,7 @@ class Prefs(context: Context) {
         const val KEY_OPACITY = "bg_opacity"
         const val KEY_HEIGHT = "window_height"
         const val KEY_Y = "window_y"
+        const val KEY_REMOTE_RESET = "remote_reset_on_stop"
         private const val KEY_ASKED_NOTIF = "asked_notif"
 
         const val FONT_MIN = 18

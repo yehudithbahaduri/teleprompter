@@ -41,9 +41,10 @@
     <string name="cd_move">גרירת החלון</string>
     <string name="cd_resize">שינוי גובה</string>
     <string name="a11y_label">שלט Bluetooth לפרומפטר</string>
-    <string name="a11y_summary">לחיצה על השלט מפעילה ועוצרת את הגלילה</string>
-    <string name="a11y_description">כשהחלון הצף של הפרומפטר פתוח, השירות מזהה לחיצות על עוצמת קול למעלה, עוצמת קול למטה ו-Enter (למשל משלט צילום Bluetooth). לחיצה ראשונה: ספירה לאחור וגלילה. לחיצה שנייה: עצירה וחזרה להתחלה. הלחיצה ממשיכה כרגיל למצלמה. השירות לא קורא את תוכן המסך ולא אוסף מידע.</string>
-    <string name="remote_on">שלט Bluetooth: פעיל ✓</string>
-    <string name="remote_off">שלט Bluetooth: כבוי</string>
-    <string name="remote_setup">הפעלה</string>
+    <string name="a11y_summary">לחיצה על השלט מפעילה ומשהה את הגלילה</string>
+    <string name="a11y_description">כשהחלון הצף של הפרומפטר פתוח, השירות מזהה לחיצות על עוצמת קול למעלה, עוצמת קול למטה ו-Enter (למשל משלט צילום Bluetooth). לחיצה אחת מפעילה את הגלילה, לחיצה נוספת משהה אותה. הלחיצה ממשיכה כרגיל למצלמה. השירות לא קורא את תוכן המסך ולא אוסף מידע.</string>
+    <string name="remote_on">שלט Bluetooth מחובר לפרומפטר ✓</string>
+    <string name="remote_off">כדי שהשלט ישלוט בטקסט צריך לאשר הרשאת נגישות</string>
+    <string name="remote_setup">לאישור</string>
+    <string name="remote_reset_setting">לחיצה שנייה על השלט מחזירה את הטקסט להתחלה (כבוי = השהיה וממשיכים מאותו מקום)</string>
 </resources>

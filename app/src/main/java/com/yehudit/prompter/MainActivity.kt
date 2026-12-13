@@ -244,6 +244,10 @@ class MainActivity : Activity() {
         bindSeek(v, R.id.opacitySeek, R.id.opacityLabel, R.string.opacity, 0, 100, prefs.bgOpacityPercent, suffix = "%") {
             prefs.bgOpacityPercent = it
         }
+        v.findViewById<android.widget.Switch>(R.id.remoteResetSwitch)!!.apply {
+            isChecked = prefs.remoteResetOnStop
+            setOnCheckedChangeListener { _, checked -> prefs.remoteResetOnStop = checked }
+        }
         AlertDialog.Builder(this)
             .setTitle(R.string.settings)
             .setView(v)
