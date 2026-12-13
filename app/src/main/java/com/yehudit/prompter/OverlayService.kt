@@ -73,7 +73,7 @@ class OverlayService : Service() {
     }
 
     private fun goForeground() {
-        val nm = getSystemService(NotificationManager::class.java)
+        val nm = getSystemService(NotificationManager::class.java)!!
         nm.createNotificationChannel(
             NotificationChannel(CHANNEL_ID, getString(R.string.notif_channel), NotificationManager.IMPORTANCE_LOW).apply {
                 setShowBadge(false)

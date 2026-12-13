@@ -41,7 +41,7 @@ class PrompterOverlay(
     private enum class State { PAUSED, COUNTDOWN, PLAYING }
 
     private val ctx = ContextThemeWrapper(base, R.style.AppTheme)
-    private val wm = ctx.getSystemService(WindowManager::class.java)
+    private val wm = ctx.getSystemService(WindowManager::class.java)!!
     private val density = ctx.resources.displayMetrics.density
     private fun dp(v: Float): Int = (v * density).toInt()
 
@@ -187,7 +187,7 @@ class PrompterOverlay(
 
     private fun passThroughAlpha(): Float {
         val max = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            ctx.getSystemService(InputManager::class.java).maximumObscuringOpacityForTouch
+            ctx.getSystemService(InputManager::class.java)!!.maximumObscuringOpacityForTouch
         } else 0.8f
         return (max - 0.01f).coerceIn(0.1f, 1f)
     }

@@ -46,7 +46,7 @@ class MainActivity : Activity() {
 
         // מסך מקצה לקצה (חובה מאנדרואיד 15): מוסיפים ריפוד לפי פסי המערכת והמקלדת
         window.setDecorFitsSystemWindows(false)
-        val root = findViewById<View>(R.id.root)
+        val root = view<View>(R.id.root)
         val base = root.paddingTop
         root.setOnApplyWindowInsetsListener { v, insets ->
             val i = insets.getInsets(
@@ -56,10 +56,10 @@ class MainActivity : Activity() {
             WindowInsets.CONSUMED
         }
 
-        titleInput = findViewById(R.id.titleInput)
-        bodyInput = findViewById(R.id.bodyInput)
-        listView = findViewById(R.id.scriptList)
-        emptyView = findViewById(R.id.emptyView)
+        titleInput = view(R.id.titleInput)
+        bodyInput = view(R.id.bodyInput)
+        listView = view(R.id.scriptList)
+        emptyView = view(R.id.emptyView)
         listView.adapter = adapter
         listView.emptyView = emptyView
 
@@ -68,12 +68,12 @@ class MainActivity : Activity() {
             confirmDelete(adapter.getItem(position)); true
         }
 
-        findViewById<View>(R.id.pasteBtn).setOnClickListener { pasteFromClipboard() }
-        findViewById<View>(R.id.saveBtn).setOnClickListener { saveCurrent(showToast = true) }
-        findViewById<View>(R.id.newBtn).setOnClickListener { clearEditor() }
-        findViewById<View>(R.id.playCameraBtn).setOnClickListener { launch(withCamera = true) }
-        findViewById<View>(R.id.playOnlyBtn).setOnClickListener { launch(withCamera = false) }
-        findViewById<View>(R.id.settingsBtn).setOnClickListener { showSettings() }
+        view<View>(R.id.pasteBtn).setOnClickListener { pasteFromClipboard() }
+        view<View>(R.id.saveBtn).setOnClickListener { saveCurrent(showToast = true) }
+        view<View>(R.id.newBtn).setOnClickListener { clearEditor() }
+        view<View>(R.id.playCameraBtn).setOnClickListener { launch(withCamera = true) }
+        view<View>(R.id.playOnlyBtn).setOnClickListener { launch(withCamera = false) }
+        view<View>(R.id.settingsBtn).setOnClickListener { showSettings() }
 
         if (savedInstanceState != null) {
             currentId = savedInstanceState.getLong(STATE_ID, -1L).takeIf { it >= 0 }
@@ -149,7 +149,7 @@ class MainActivity : Activity() {
     }
 
     private fun pasteFromClipboard() {
-        val clip = getSystemService(ClipboardManager::class.java).primaryClip
+        val clip = getSystemService(ClipboardManager::class.java)?.primaryClip
         val text = clip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(this)?.toString()
         if (text.isNullOrEmpty()) {
             toast(R.string.clipboard_empty)
@@ -249,8 +249,8 @@ class MainActivity : Activity() {
         root: View, seekId: Int, labelId: Int, labelRes: Int,
         min: Int, max: Int, value: Int, suffix: String = "", onChange: (Int) -> Unit,
     ) {
-        val seek = root.findViewById<SeekBar>(seekId)
-        val label = root.findViewById<TextView>(labelId)
+        val seek = root.findViewById<SeekBar>(seekId)!!
+        val label = root.findViewById<TextView>(labelId)!!
         fun render(x: Int) { label.text = "${getString(labelRes)}: $x$suffix" }
         seek.min = min
         seek.max = max
@@ -266,6 +266,8 @@ class MainActivity : Activity() {
         })
     }
 
+    private fun <T : View> view(id: Int): T = findViewById<T>(id)!!
+
     private fun toast(res: Int) = Toast.makeText(this, res, Toast.LENGTH_SHORT).show()
 
     private inner class ScriptAdapter : BaseAdapter() {
@@ -276,8 +278,8 @@ class MainActivity : Activity() {
         override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
             val view = convertView ?: layoutInflater.inflate(R.layout.item_script, parent, false)
             val s = items[position]
-            view.findViewById<TextView>(R.id.itemTitle).text = s.title.ifBlank { getString(R.string.untitled) }
-            view.findViewById<TextView>(R.id.itemPreview).text = s.body.replace('\n', ' ').take(120)
+            view.findViewById<TextView>(R.id.itemTitle)!!.text = s.title.ifBlank { getString(R.string.untitled) }
+            view.findViewById<TextView>(R.id.itemPreview)!!.text = s.body.replace('\n', ' ').take(120)
             return view
         }
     }
