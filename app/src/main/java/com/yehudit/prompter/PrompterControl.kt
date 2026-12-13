@@ -11,6 +11,8 @@ enum class PrompterCommand {
     PLAY, PAUSE, TOGGLE, FASTER, SLOWER, RESTART, CLOSE,
     /** קפיצה קצרה אחורה/קדימה בטקסט (שימושי לשלט). */
     NUDGE_BACK, NUDGE_FORWARD,
+    /** לחיצה על השלט: אם עצור – ספירה וגלילה; אם רץ – עצירה וחזרה להתחלה. */
+    REMOTE_PRESS,
 }
 
 interface PrompterController {

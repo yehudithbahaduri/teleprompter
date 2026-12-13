@@ -74,6 +74,9 @@ class MainActivity : Activity() {
         view<View>(R.id.playCameraBtn).setOnClickListener { launch(withCamera = true) }
         view<View>(R.id.playOnlyBtn).setOnClickListener { launch(withCamera = false) }
         view<View>(R.id.settingsBtn).setOnClickListener { showSettings() }
+        view<View>(R.id.remoteBtn).setOnClickListener {
+            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+        }
 
         if (savedInstanceState != null) {
             currentId = savedInstanceState.getLong(STATE_ID, -1L).takeIf { it >= 0 }
@@ -99,6 +102,9 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        val remoteOn = RemoteKeyService.isEnabled(this)
+        view<TextView>(R.id.remoteStatus).setText(if (remoteOn) R.string.remote_on else R.string.remote_off)
+        view<View>(R.id.remoteBtn).visibility = if (remoteOn) View.GONE else View.VISIBLE
         val pending = pendingLaunchWithCamera
         if (pending != null && Settings.canDrawOverlays(this)) {
             pendingLaunchWithCamera = null

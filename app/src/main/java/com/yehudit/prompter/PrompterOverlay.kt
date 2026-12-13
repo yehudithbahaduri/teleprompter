@@ -205,6 +205,7 @@ class PrompterOverlay(
             PrompterCommand.CLOSE -> onCloseRequested()
             PrompterCommand.NUDGE_BACK -> textView.offset -= textView.height / 3f
             PrompterCommand.NUDGE_FORWARD -> textView.offset += textView.height / 3f
+            PrompterCommand.REMOTE_PRESS -> if (state == State.PAUSED) play() else { stop(); textView.offset = 0f }
         }
     }
 
